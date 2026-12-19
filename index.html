@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Shahoda 💗</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #ffd1dc, #ffb6c1, #ff9ebb);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 600px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: 0 12px 40px rgba(200, 60, 100, 0.3);
+      text-align: center;
+      animation: fadeIn 1.2s ease;
+    }
+    .card h1 {
+      margin: 0 0 18px;
+      font-size: 2rem;
+      color: #d6336c;
+    }
+    .card p {
+      font-size: 1.2rem;
+      line-height: 1.9;
+      color: #6b1d3a;
+      margin: 0;
+    }
+    #lock input {
+      width: 100%;
+      max-width: 320px;
+      padding: 12px 16px;
+      margin-top: 18px;
+      font-size: 1.1rem;
+      border: 2px solid #ff9ebb;
+      border-radius: 14px;
+      outline: none;
+      text-align: center;
+    }
+    #lock input:focus { border-color: #d6336c; }
+    #lock button {
+      display: block;
+      margin: 14px auto 0;
+      padding: 12px 32px;
+      font-size: 1.1rem;
+      color: #fff;
+      background: #d6336c;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+    #lock button:hover { background: #b82a5c; }
+    #error {
+      min-height: 1.5em;
+      margin-top: 12px;
+      color: #c92a2a;
+      font-size: 1rem;
+    }
+    #message { display: none; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .heart {
+      position: fixed;
+      bottom: -40px;
+      z-index: 1;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+    }
+    @keyframes floatUp {
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="lock">
+    <h1>For Shahoda 💗</h1>
+    <p>Enter the password to open your message 🔒</p>
+    <input type="password" id="pass" placeholder="Password" autocomplete="off">
+    <button onclick="unlock()">Open 💌</button>
+    <div id="error"></div>
+  </div>
+
+  <div class="card" id="message">
+    <h1>For Shahoda 💗</h1>
+    <p>
+      First of all, i love u so much ya totii ya Shahodtyy😂💗. I always want to see you happy, and I never want anything bad to happen to you ya enbaaa🍇😘. You’re such a sweetheart, and you don’t deserve anything but the best. I’m sorry for anything I’ve done, and I promise I’ll never upset you again ya habiby🥹♥️. I love you so much you’re the light of my eyes and I will always love you. I truly hope you’ll stay by my side for the rest of our lives ya my soul.💗🦢⭐🫂😍
+    </p>
+  </div>
+
+  <script>
+    function unlock() {
+      var value = document.getElementById("pass").value.trim().toLowerCase();
+      if (value === "karamella") {
+        document.getElementById("lock").style.display = "none";
+        document.getElementById("message").style.display = "block";
+      } else {
+        document.getElementById("error").innerText = "Wrong password, try again 🙈";
+      }
+    }
+
+    document.getElementById("pass").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") unlock();
+    });
+
+    var icons = ["💗", "💖", "♥️", "🌸", "⭐"];
+    for (var i = 0; i < 15; i++) {
+      var h = document.createElement("div");
+      h.className = "heart";
+      h.innerText = icons[Math.floor(Math.random() * icons.length)];
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.fontSize = (16 + Math.random() * 24) + "px";
+      h.style.animationDuration = (6 + Math.random() * 8) + "s";
+      h.style.animationDelay = (Math.random() * 8) + "s";
+      document.body.appendChild(h);
+    }
+  </script>
+</body>
+</html>
